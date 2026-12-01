@@ -6,7 +6,7 @@
 
 import { stapeldiagram } from "../components/charts/stapeldiagram.js";
 import {
-  skapaDiagramkort, laddaNerCsv,
+  skapaDiagramkort,
 } from "../components/charts/gemensamt.js";
 import { formatProcent, formatForandring, svenskLocale } from "../format.js";
 
@@ -129,16 +129,14 @@ export function ritaJamforelse(element, { meta, oversikt, index, urval }) {
     hjalptext: "För muspekaren över en stapel för att se värdet och " +
       "förändringarna. Alla värden finns i tabellen under diagrammet.",
     kalla: m.kalla,
-    knappar: [{
-      text: "Ladda ner",
-      vidKlick: () => laddaNerCsv(
-        `${matt.kod}_${m.senaste_manad}_${urval.alder}.csv`,
-        ["Region", "Andel (procent)",
-          `Förändring mot ${m.jamfor_manad_text} (procentenheter)`,
-          `Förändring mot ${m.jamfor_ar_text} (procentenheter)`],
-        [...kommuner, { namn: "Riket", rad: riket }].map((k) => [k.namn,
-          k.rad?.varde, k.rad?.forandring_manad, k.rad?.forandring_ar])),
-    }],
+    nedladdning: {
+      filnamn: `${matt.kod}_${m.senaste_manad}_${urval.alder}`,
+      rubriker: ["Region", "Andel (procent)",
+        `Förändring mot ${m.jamfor_manad_text} (procentenheter)`,
+        `Förändring mot ${m.jamfor_ar_text} (procentenheter)`],
+      rader: [...kommuner, { namn: "Riket", rad: riket }].map((k) => [k.namn,
+        k.rad?.varde, k.rad?.forandring_manad, k.rad?.forandring_ar]),
+    },
   });
   avsnitt.append(kort, diagramplats);
   element.append(avsnitt);

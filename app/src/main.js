@@ -9,6 +9,7 @@ import {
   ritaUtveckling, indexeraTidsserier,
 } from "./vyer/utveckling.js";
 import { ritaJamforelse } from "./vyer/jamforelse.js";
+import { ritaGrupper } from "./vyer/grupper.js";
 import {
   ritaBranscher, indexeraBranscher, indexeraBranschserier,
 } from "./vyer/branscher.js";
@@ -88,6 +89,8 @@ function startaFlikar() {
     const panel = $(`#${vald.getAttribute("aria-controls")}`);
     $("#urval").hidden = panel.hasAttribute("data-utan-urval");
     $("#falt-alder").hidden = panel.hasAttribute("data-utan-alder");
+    // Vald flik på body, så att stilarna kan dölja delar av urvalet
+    document.body.dataset.flik = namnPa(vald);
     if (fokus) vald.focus();
   }
 
@@ -147,6 +150,10 @@ visa("#vy-oversikt", async () => {
   const oversiktData = lasData("oversikt.json").then((oversikt) => ({
     oversikt, index: indexeraOversikt(oversikt.data),
   }));
+  // tidsserier.json används av Utveckling och Grupper; läs en gång
+  const tidsserierData = lasData("tidsserier.json").then((tidsserier) => ({
+    tidsserier, index: indexeraTidsserier(tidsserier.data.serier),
+  }));
 
   await Promise.all([
     laggTill("#vy-oversikt", async (element) => {
@@ -160,12 +167,19 @@ visa("#vy-oversikt", async () => {
       return (u) => ritaOversikt(element, { meta, oversikt, index, urval: u });
     }),
     laggTill("#vy-utveckling", async (element) => {
-      const tidsserier = await lasData("tidsserier.json");
-      const index = indexeraTidsserier(tidsserier.data.serier);
+      const { tidsserier, index } = await tidsserierData;
       // Senaste värdet och förändringarna kommer från oversikt.json
       const { oversikt, index: oversiktIndex } = await oversiktData;
       return (u) => ritaUtveckling(element, {
         meta, tidsserier, index, oversikt, oversiktIndex, urval: u,
+      });
+    }),
+    laggTill("#vy-grupper", async (element) => {
+      const [tidsserier, { oversikt, index: oversiktIndex }] =
+        await Promise.all([tidsserierData, oversiktData]);
+      return (u) => ritaGrupper(element, {
+        meta, tidsserier: tidsserier.tidsserier, index: tidsserier.index,
+        oversikt, oversiktIndex, urval: u,
       });
     }),
     // Om statistiken beror inte på urvalet men ritas om med de andra
