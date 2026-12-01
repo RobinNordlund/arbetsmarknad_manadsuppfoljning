@@ -32,6 +32,7 @@ R/00_installningar.R   Regioner, tabelladresser, källrad, etiketter
 R/01_hamta_data.R      Hämtning (pxweb, filer i data/raw/)
 R/02_ny_manad.R        Finns en ny månad hos SCB? (månadskörningen)
 R/10_bearbeta.R        Bearbetning till data/processed/
+R/97_stickprov.R       Stickprov av app/data/ mot SCB (vid behov)
 R/98_validera.R        Validering – stoppar vid fel
 R/99_exportera_json.R  Export till app/data/
 app/                   Webbapp (JavaScript + d3)
@@ -127,9 +128,13 @@ heltal. Förändring som inte går att räkna (föregående antal 0) är null.
   .s1–.s7 (Göteborg alltid s1), i mörkt tema max 4 serier med
   direktetiketter
 - Källrad i varje diagram och tabell
-- Diagramkomponenterna i app/src/components/charts/ är mallens och
-  hämtar färger från theme.js; de görs om efter designsystemet
-  (ds-diagram, ds-plot) när första diagrammet byggs
+- Diagramkomponenterna i app/src/components/charts/ följer
+  designsystemet (ds-diagram, ds-plot). skapaDiagramkort i
+  gemensamt.js ger nedladdning (PNG, SVG, xlsx, CSV via export.js)
+  och zoomknapp ovanför y-axeln
+- Flikar: Översikt, Utveckling över tid, Jämförelse mellan grupper
+  (kön eller födelseregion, totalen som referenslinje), Jämförelse
+  mellan kommuner, Branscher, Om statistiken
 <!-- Projektspecifika val: diagramtyper, färgsättning av kategorier,
      ordning på områden, avsteg från profilen och varför. -->
 

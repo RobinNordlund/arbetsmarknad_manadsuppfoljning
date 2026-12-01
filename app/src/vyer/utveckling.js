@@ -7,7 +7,7 @@
 
 import { linjediagram } from "../components/charts/linjediagram.js";
 import {
-  skapaDiagramkort, laddaNerCsv, laggTillNyckelrad, zoomknapp, ZOOMTEXT,
+  skapaDiagramkort, laggTillNyckelrad, ZOOMTEXT,
 } from "../components/charts/gemensamt.js";
 import {
   formatTal, formatProcent, formatForandring, svenskLocale,
@@ -154,7 +154,10 @@ export function ritaUtveckling(element, {
       valda.append(el("span", "region-markering", regionnamn(kod)));
       continue;
     }
-    const knapp = el("button", "ds-knapp", `${regionnamn(kod)} ✕`);
+    const knapp = el("button", "ds-knapp borttagbar", regionnamn(kod));
+    const kryss = el("span", "kryss", "✕");
+    kryss.setAttribute("aria-hidden", "true");
+    knapp.append(kryss);
     knapp.type = "button";
     knapp.setAttribute("aria-label", `Ta bort ${regionnamn(kod)}`);
     knapp.addEventListener("click", () => {
@@ -199,15 +202,20 @@ export function ritaUtveckling(element, {
     hjalptext: "För muspekaren över diagrammet, eller markera det och " +
       "använd vänster- och högerpil, för att se värdena för en månad.",
     kalla: m.kalla,
-    knappar: [zoomknapp(tillstand.zoom, (z) => {
-      tillstand.zoom = z;
-      rita();
-    }), {
-      text: "Ladda ner",
-      vidKlick: () => laddaNerCsv(`${matt.kod}_${urval.alder}.csv`,
-        ["Månad", ...serier.map((s) => s.namn)],
-        manader.map((man, i) => [man, ...serier.map((s) => s.varden[i])])),
-    }],
+    zoom: {
+      pa: tillstand.zoom,
+      vidByte: (z) => {
+        tillstand.zoom = z;
+        rita();
+        element.querySelector(".zoomknapp")?.focus();
+      },
+    },
+    nedladdning: {
+      filnamn: `${matt.kod}_${urval.alder}`,
+      rubriker: ["Månad", ...serier.map((s) => s.namn)],
+      rader: manader.map((man, i) =>
+        [man, ...serier.map((s) => s.varden[i])]),
+    },
   });
 
   avsnitt.append(kort, diagramplats);

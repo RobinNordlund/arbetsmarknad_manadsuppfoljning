@@ -55,6 +55,8 @@
           aria-controls="panel-oversikt">Översikt</button>
         <button type="button" role="tab" id="flik-utveckling"
           aria-controls="panel-utveckling">Utveckling över tid</button>
+        <button type="button" role="tab" id="flik-grupper"
+          aria-controls="panel-grupper">Jämförelse mellan grupper</button>
         <button type="button" role="tab" id="flik-jamforelse"
           aria-controls="panel-jamforelse">Jämförelse mellan kommuner</button>
         <button type="button" role="tab" id="flik-branscher"
@@ -72,12 +74,12 @@
             <div class="ds-segment" role="group"
               aria-labelledby="etikett-alder" id="val-alder"></div>
           </div>
-          <div class="ds-falt">
+          <div class="ds-falt" id="falt-kon">
             <span id="etikett-kon">Kön</span>
             <div class="ds-segment" role="group"
               aria-labelledby="etikett-kon" id="val-kon"></div>
           </div>
-          <div class="ds-falt">
+          <div class="ds-falt" id="falt-fodelseregion">
             <span id="etikett-fodelseregion">Födelseregion</span>
             <div class="ds-segment" role="group"
               aria-labelledby="etikett-fodelseregion"
@@ -93,6 +95,11 @@
       <div role="tabpanel" id="panel-utveckling"
         aria-labelledby="flik-utveckling" hidden>
         <div id="vy-utveckling"></div>
+      </div>
+      <!-- Den variabel som jämförs döljs i urvalet (styles.css) -->
+      <div role="tabpanel" id="panel-grupper"
+        aria-labelledby="flik-grupper" hidden>
+        <div id="vy-grupper"></div>
       </div>
       <div role="tabpanel" id="panel-jamforelse"
         aria-labelledby="flik-jamforelse" hidden>

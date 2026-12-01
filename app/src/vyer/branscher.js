@@ -8,7 +8,7 @@ import { stapeldiagram } from "../components/charts/stapeldiagram.js";
 import { linjediagram } from "../components/charts/linjediagram.js";
 import { skapaKallrad } from "../components/kallrad.js";
 import {
-  skapaDiagramkort, laddaNerCsv, laggTillNyckelrad, zoomknapp, ZOOMTEXT,
+  skapaDiagramkort, laggTillNyckelrad, ZOOMTEXT,
 } from "../components/charts/gemensamt.js";
 import { formatTal, formatForandring, svenskLocale } from "../format.js";
 
@@ -165,19 +165,18 @@ export function ritaBranscher(element, {
       "förändringarna. Hela branschnamnen och sysselsatta utan uppgift " +
       "om bransch finns i tabellen.",
     kalla: m.kalla,
-    knappar: [{
-      text: "Ladda ner",
-      vidKlick: () => laddaNerCsv(`branscher_${m.senaste_manad}.csv`,
-        ["Bransch", "Arbetar i Göteborg",
-          `Förändring mot ${m.jamfor_ar_text} (procent)`,
-          "Bor i Göteborg", `Förändring mot ${m.jamfor_ar_text} (procent)`],
-        meta.data.branscher.map((b) => {
-          const a = hamta(b.kod, "arbetsstalle");
-          const s = hamta(b.kod, "bostad");
-          return [b.namn, a?.varde, a?.forandring_ar, s?.varde,
-            s?.forandring_ar];
-        })),
-    }],
+    nedladdning: {
+      filnamn: `branscher_${m.senaste_manad}`,
+      rubriker: ["Bransch", "Arbetar i Göteborg",
+        `Förändring mot ${m.jamfor_ar_text} (procent)`,
+        "Bor i Göteborg", `Förändring mot ${m.jamfor_ar_text} (procent)`],
+      rader: meta.data.branscher.map((b) => {
+        const a = hamta(b.kod, "arbetsstalle");
+        const s = hamta(b.kod, "bostad");
+        return [b.namn, a?.varde, a?.forandring_ar, s?.varde,
+          s?.forandring_ar];
+      }),
+    },
   });
   avsnitt.append(nyckeltal, skapaKallrad(m.kalla), kort, diagramplats);
   element.append(avsnitt);
@@ -306,16 +305,21 @@ function ritaBranschutveckling(forfader, {
     hjalptext: "För muspekaren över diagrammet, eller markera det och " +
       "använd vänster- och högerpil, för att se värdena för en månad.",
     kalla: m.kalla,
-    knappar: [zoomknapp(tillstand.tsZoom, (z) => {
-      tillstand.tsZoom = z;
-      rita();
-    }), {
-      text: "Ladda ner",
-      vidKlick: () => laddaNerCsv(
-        `bransch_${bransch.kod}_${belagenhet.kod}_tidsserie.csv`,
-        ["Månad", ...serier.map((s) => s.namn)],
-        manader.map((man, i) => [man, ...serier.map((s) => s.varden[i])])),
-    }],
+    zoom: {
+      pa: tillstand.tsZoom,
+      vidByte: (z) => {
+        tillstand.tsZoom = z;
+        rita();
+        forfader.ownerDocument.querySelector(
+          "#vy-branscher .underavsnitt .zoomknapp")?.focus();
+      },
+    },
+    nedladdning: {
+      filnamn: `bransch_${bransch.kod}_${belagenhet.kod}_tidsserie`,
+      rubriker: ["Månad", ...serier.map((s) => s.namn)],
+      rader: manader.map((man, i) =>
+        [man, ...serier.map((s) => s.varden[i])]),
+    },
   });
   del.append(kort, diagramplats);
   forfader.append(del);

@@ -92,6 +92,29 @@
   display: none;
 }
 
+/* Jämförelse mellan grupper: den variabel som jämförs styrs av fliken */
+body[data-flik="grupper"][data-jamfor-grupp="kon"] #falt-kon,
+body[data-flik="grupper"][data-jamfor-grupp="fodelseregion"]
+  #falt-fodelseregion {
+  display: none;
+}
+
+/* Totalen som tunnare, neutral referenslinje */
+.ds-plot path.serie.total {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.ds-plot .markor circle.total {
+  fill: var(--ink-muted);
+}
+
+.nyckelrad-markor.total {
+  height: 2px;
+  background: var(--ink-muted);
+}
+
 /* Notis och urval */
 #senaste {
   margin: 0 0 var(--space-6);
@@ -179,6 +202,21 @@
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
+}
+
+/* Ta bort-knapp: mindre och tunnare kryss än texten */
+.ds-knapp.borttagbar {
+  gap: 6px;
+}
+
+.borttagbar .kryss {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.borttagbar:hover .kryss {
+  color: var(--ink);
 }
 
 .urvalskort .urvalstips {
@@ -281,6 +319,95 @@
 .nyckelrad-forandring b {
   color: var(--ink);
   font-weight: 700;
+}
+
+/* Nedladdning: ikonknapp med en liten meny under */
+.nedladdning {
+  position: relative;
+  flex: none;
+}
+
+.ds-knapp.ikonknapp {
+  padding: 9px;
+}
+
+.ds-knapp.ikonknapp svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ds-knapp.ikonknapp[aria-expanded="true"] {
+  background: var(--surface-2);
+}
+
+.nedladdning-meny {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-1));
+  z-index: 10;
+  min-width: 180px;
+  padding: var(--space-1);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+
+.nedladdning-meny[hidden] {
+  display: none;
+}
+
+.nedladdning-rubrik {
+  margin: 0;
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.nedladdning-meny button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: 400 14px/1.3 var(--font-sans);
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 6px var(--space-3);
+  cursor: pointer;
+}
+
+.nedladdning-meny button:hover,
+.nedladdning-meny button:focus-visible {
+  background: var(--surface-2);
+  outline: none;
+}
+
+/* Zoom: liten textknapp direkt ovanför y-axeln */
+.zoomrad {
+  margin-top: var(--space-4);
+  margin-bottom: calc(-1 * var(--space-1));
+}
+
+.zoomknapp {
+  font: 600 12px/1 var(--font-sans);
+  color: var(--ink-muted);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 5px var(--space-2);
+  cursor: pointer;
+}
+
+.zoomknapp:hover {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.zoomknapp:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .ds-diagram .hjalptext {

@@ -276,5 +276,19 @@ app/data/*.json committas och appen visar september 2026), och efter
 cirka två månader att schemat fortfarande är aktivt under Actions.
 Denna plan.md-ändring är inte committad.
 
+Diagramverktyg och ny flik (2026-12-01, Robins begäran, branch
+diagramverktyg-och-grupper, inte committat):
+- Ladda ner är en ikonknapp med en meny: PNG och SVG (med rubrik,
+  urval, metarad och källrad, i valt tema) samt Excel (xlsx) och CSV
+  (med källraden sist). xlsx-filen byggs utan beroenden i
+  components/charts/export.js och är kontrollerad med readxl i R
+- Zoomknappen är en liten knapp direkt ovanför y-axeln
+- Mindre kryss på knapparna för valda regioner
+- Ny flik Jämförelse mellan grupper (vyer/grupper.js): ett mått för en
+  region, uppdelat på kön eller födelseregion, med totalen som tunn
+  streckad referenslinje. Den jämförda variabeln döljs i det gemensamma
+  urvalet. Riket och större städer bara för andelar, som i Utveckling.
+  Använder tidsserier.json och oversikt.json, inga ändringar i R
+
 ## Öppna frågor
 Inga just nu.
